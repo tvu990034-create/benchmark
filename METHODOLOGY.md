@@ -26,6 +26,17 @@
 5. Chưa bao gồm: margin call risk, liquidity limits ở cap cao,
    overnight gap risk (strategy flat cuối ngày — không có).
 
+## Version selection
+~20 candidate configurations were re-tested end-to-end under identical
+post-audit assumptions (2026-12). Families compared: trailing-stop
+variants, daily profit targets (200k/300k/500k/1M/1.5M/2M/3M),
+concurrent-position caps (10/12/14/20), and legacy spec families
+(v7.x–v9.x). v10.0 (v9.6b + DAILY_TGT=200k) was selected for maximum
+win-day consistency: highest or tied-highest win days in nearly every
+year, including the weakest year (2019). Trade-off: ~75% lower daily
+PnL than the no-target variant. Higher-cap variants (cap12-20) improve
+both metrics but require proportionally more margin capital.
+
 ## Audit reference
 Full pre-publication audit: `docs/PRE_PUBLISH_AUDIT.md` trong repo
 `reverse` (private research repo).
