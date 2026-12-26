@@ -1,0 +1,60 @@
+{
+  "source_repo": "tempusoneps/vn-stock-data",
+  "source_revision": "68f03b8398516b57414a18da5aebe8ae7c079a82",
+  "source_path": "datasets/VN30F1M/VN30F1M_1m.csv",
+  "source_url": "https://raw.githubusercontent.com/tempusoneps/vn-stock-data/68f03b8398516b57414a18da5aebe8ae7c079a82/datasets/VN30F1M/VN30F1M_1m.csv",
+  "source_bytes": 16316112,
+  "source_sha256": "d013ff99a680434b0084cc986174194651c64f48e0aeb5aeb766fd2e0e32d140",
+  "licence": "not declared in source repository",
+  "data_kind": "1-minute OHLCV bars; not raw tick/trade prints",
+  "source_rows": 323942,
+  "first_timestamp": "2018-08-13 09:00:00",
+  "last_timestamp": "2024-06-24 14:45:00",
+  "invalid_ohlcv_rows": 0,
+  "duplicate_timestamps_dropped": 0,
+  "year_partitions": {
+    "2018": {
+      "rows": 23804,
+      "first_date": "2018-08-13",
+      "last_date": "2018-12-28",
+      "file": "data\\2018\\bars_1m\\tempusoneps\\VN30F1M_1m_2018.csv.gz"
+    },
+    "2019": {
+      "rows": 60547,
+      "first_date": "2019-01-02",
+      "last_date": "2019-12-31",
+      "file": "data\\2019\\bars_1m\\tempusoneps\\VN30F1M_1m_2019.csv.gz"
+    },
+    "2020": {
+      "rows": 60378,
+      "first_date": "2020-01-02",
+      "last_date": "2020-12-31",
+      "file": "data\\2020\\bars_1m\\tempusoneps\\VN30F1M_1m_2020.csv.gz"
+    },
+    "2021": {
+      "rows": 60654,
+      "first_date": "2021-01-04",
+      "last_date": "2021-12-31",
+      "file": "data\\2021\\bars_1m\\tempusoneps\\VN30F1M_1m_2021.csv.gz"
+    },
+    "2022": {
+      "rows": 60488,
+      "first_date": "2022-01-04",
+      "last_date": "2022-12-30",
+      "file": "data\\2022\\bars_1m\\tempusoneps\\VN30F1M_1m_2022.csv.gz"
+    },
+    "2023": {
+      "rows": 30615,
+      "first_date": "2023-01-03",
+      "last_date": "2023-12-29",
+      "file": "data\\2023\\bars_1m\\tempusoneps\\VN30F1M_1m_2023.csv.gz"
+    },
+    "2024": {
+      "rows": 27456,
+      "first_date": "2024-01-02",
+      "last_date": "2024-06-24",
+      "file": "data\\2024\\bars_1m\\tempusoneps\\VN30F1M_1m_2024.csv.gz"
+    }
+  },
+  "coverage_note": "Observed bars only. 2023 and 2024 are partial years in this source; no HNX session-calendar coverage percentage is claimed."
+}

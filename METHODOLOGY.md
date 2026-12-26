@@ -1,7 +1,9 @@
 # Phương pháp & Giới hạn
 
 ## Dữ liệu
-- 2018-08 → 2024-06: nến 1 phút OHLCV (import từ data-repo)
+- Toàn bộ dữ liệu đầu vào publish tại `source_data/` (sắp xếp theo năm):
+  - 2018-08 → 2024-06: nến 1 phút OHLCV từ `tempusoneps/vn-stock-data`
+  - 2025-09 → 2026-12: tick data từ Hugging Face `smtrading/VN30F1M_CSV`
 - 2025-09 → 2026-12: nến 1 phút từ tick + giá tick tại giây vào lệnh
 - Tổng 1650 ngày giao dịch. Khoảng trống coverage: 2023 thiếu ~50%,
   2024 chỉ nửa đầu năm, 2025 chỉ T9-T12, 2018 chỉ T8-T12.

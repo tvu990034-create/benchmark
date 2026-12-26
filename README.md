@@ -59,4 +59,5 @@ chỉ có số liệu cả năm — xem ghi chú coverage trong METHODOLOGY.md.
 - `results/YYYY.md` — kết quả chi tiết từng năm (raw + conservative)
 - `monthly/YYYY.md` — breakdown từng tháng cho các năm đủ dữ liệu
 - `data/daily_*.csv` — P&L từng ngày (VND), 2 kịch bản
+- `source_data/` — toàn bộ dữ liệu thị trường đầu vào, sắp xếp theo năm
 - `METHODOLOGY.md` — nguồn dữ liệu, mô hình khớp lệnh, giới hạn đã biết
