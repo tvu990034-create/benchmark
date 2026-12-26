@@ -38,12 +38,15 @@ Chi tiết từng năm: [results/](results/) — raw backtest vs conservative
 (conservative trừ thêm 3bps slippage cho mọi market exit: SL/trail/timeout;
 TP limit orders giữ nguyên). Daily P&L data: [data/](data/)
 
-## ⚠️ Đọc trước khi tin
-- Đây là **BACKTEST**, không phải kết quả live. Past performance ≠ future.
-- Edge ~13bps/lệnh — NHẠY execution. Slippage thật quyết định sống còn.
-- 2023 data thiếu ~nửa năm; 2018 chỉ từ tháng 8; 2024 chỉ H1; 2025 chỉ từ T9.
-- 2019 (bull market) là năm yếu nhất: win days ~68-76% — vẫn dương nhưng thấp.
-- Xem [METHODOLOGY.md](METHODOLOGY.md) cho chi tiết assumptions + audit.
+## Disclaimer
+
+- These are **backtest** results, not live trading performance. Past performance does not guarantee future results.
+- Estimated edge is ~13bps per trade. The strategy is highly sensitive to execution quality; real-world slippage and commission may reduce or eliminate the edge.
+- Conservative figures include an additional 3bps slippage assumption on all market exits (stop-loss, trailing stop, timeout). Limit take-profit orders are assumed to fill at limit price when traded through.
+- Data coverage is incomplete: 2023 is a partial year (~50% of trading days), 2018 starts in August, 2024 covers H1 only, and 2025 covers September–December only.
+- 2019 (a strong bull-trend year for VN30F1M) is the weakest period: win days ~68–76%. The strategy remained net positive but with materially lower consistency.
+- Results reflect a single strategy specification selected after extensive research on the same dataset; selection bias cannot be fully excluded. See [METHODOLOGY.md](METHODOLOGY.md) for details and the pre-publication audit.
+- Not financial advice. Trading derivatives involves substantial risk of loss.
 
 ## Files
 - `results/YYYY.md` — benchmark chi tiết từng năm (cả raw + conservative)
