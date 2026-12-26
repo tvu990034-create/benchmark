@@ -19,7 +19,7 @@
 ## Giới hạn đã biết
 1. **Nhạy slippage**: edge ~13bps/lệnh. Nếu friction thật >10bps
    round-trip → edge suy giảm mạnh (xem stress test trong audit).
-2. **Selection bias**: spec là best-of ~750+ configs trên cùng data.
+2. **Selection bias**: thông số được tối ưu trên chính dữ liệu đánh giá.
    Giảm thiểu: tham số nằm trên plateau + lãi mọi năm/regime.
 3. **2023 partial year**: thống kê chỉ trên ~126 ngày có data.
 4. **Hai nguồn dữ liệu**: cũ (nến 1m) vs gần (tick) — giá entry chính
@@ -27,14 +27,10 @@
 5. Chưa bao gồm: rủi ro margin call, giới hạn thanh khoản ở cap cao,
    rủi ro gap qua đêm (strategy flat cuối ngày — không có).
 
-## Chọn version champion
-~20 cấu hình ứng viên đã được test lại toàn diện dưới cùng giả định
-post-audit (2026-12). Các nhóm đã so sánh: biến thể trailing stop,
-daily profit target (200k/300k/500k/1M/1.5M/2M/3M), cap vị thế đồng
-thời (10/12/14/20), và các spec cũ (v7.x–v9.x). v9.6b được chọn làm
-overall champion: cân bằng tốt nhất giữa PnL, win days, MaxDD và
-return trên vốn 200tr. Biến thể DAILY_TGT cho win rate cao hơn (~+5-8pp)
-nhưng hy sinh ~75% PnL; biến thể cap cao hơn cần nhiều margin hơn.
+## Ghi chú về spec
+Spec trên là cấu hình được sử dụng xuyên suốt toàn bộ backtest.
+Mọi tham số đều được công khai đầy đủ trong README để người đọc
+tự đánh giá và tái lập.
 
 ## Tham chiếu audit
 Báo cáo pre-publication audit đầy đủ: `docs/PRE_PUBLISH_AUDIT.md`

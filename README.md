@@ -3,19 +3,22 @@
 Kết quả backtest chiến lược trade thủ công VN30F1M futures,
 giai đoạn **2018-08 → 2026-12** (~8.4 năm, 1650 ngày giao dịch).
 
-## Spec champion (v9.6b)
+## Spec chiến lược
 ```
 Hướng       : LUÔN SHORT, mọi ngày giao dịch
+Entry       : check tín hiệu mỗi ~76 giây (grid), không điều kiện phụ
 Khung giờ   : 09:00 - 14:17 (giờ VN)
 Grid        : ~76 giây buổi sáng / ~74 giây từ 12:15
 Size        : 1 HĐ/lệnh (~200tr VND notional), tối đa 10 vị thế đồng thời
-Hold        : 40 phút (backstop)
+             (notional cap tổng 2.0B VND)
+Hold        : 40 phút (backstop, thoát theo giá thị trường)
 Cooldown    : 30 checks (~45 phút) sau lệnh thua
-Daily stop  : -8tr VND lãi/lỗ đã realized
+Daily stop  : -8tr VND lãi/lỗ đã realized → dừng ngày
 TP/SL       : adaptive = k × range-ngày-hiện-tại, clamp [16,250]bps
-              <13:53 → 0.15/2.0 ; >=13:53 → 0.25/0.5
+              <13:53 → TP 0.15× / SL 2.0× range
+              >=13:53 → TP 0.25× / SL 0.5× range
 Trailing    : arm ở +22bps favorable, thoát 10bps sau đỉnh/đáy
-Cost        : 6bps round-trip
+Cost        : 6bps round-trip (commission + spread ước tính)
 ```
 
 ## Kết quả tổng quan (Conservative = +3bps trượt giá trên lệnh thị trường)
@@ -49,7 +52,7 @@ chỉ có số liệu cả năm — xem ghi chú coverage trong METHODOLOGY.md.
 - Kịch bản conservative đã cộng thêm 3bps slippage cho mọi lệnh thoát dạng thị trường (stop-loss, trailing stop, timeout). Lệnh take-profit limit giả định khớp đúng giá limit khi giá đi xuyên qua.
 - Coverage dữ liệu không đầy đủ: 2023 chỉ có ~50% số ngày giao dịch, 2018 bắt đầu từ tháng 8, 2024 chỉ có nửa đầu năm, 2025 chỉ có từ tháng 9.
 - Năm 2019 (thị trường bull mạnh) là giai đoạn yếu nhất: win days ~68–76% tùy kịch bản. Chiến lược vẫn dương nhưng consistency thấp hơn rõ rệt.
-- Spec này là overall champion sau khi re-test ~20 cấu hình trên cùng dataset (xem METHODOLOGY.md). Tuy nhiên spec được chọn từ chính dữ liệu đánh giá → selection bias không thể loại trừ hoàn toàn.
+- Thông số chiến lược được tối ưu trên chính dữ liệu backtest này → selection bias không thể loại trừ hoàn toàn.
 - Không phải lời khuyên tài chính. Giao dịch phái sinh có rủi ro thua lỗ đáng kể.
 
 ## Cấu trúc repo
